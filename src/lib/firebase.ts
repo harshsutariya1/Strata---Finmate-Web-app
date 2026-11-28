@@ -7,7 +7,39 @@ import {
   persistentLocalCache,
   persistentMultipleTabManager,
 } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
+interface FirebaseAppletConfig {
+  projectId: string;
+  appId: string;
+  apiKey: string;
+  authDomain: string;
+  firestoreDatabaseId?: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+}
+
+const localConfigModules = import.meta.glob('../../firebase-applet-config.json', {
+  eager: true,
+}) as Record<string, { default?: Partial<FirebaseAppletConfig> }>;
+
+const localConfig = Object.values(localConfigModules)[0]?.default || {};
+
+const env = import.meta.env;
+const firebaseConfig: FirebaseAppletConfig = {
+  apiKey: (env.VITE_FIREBASE_API_KEY as string | undefined) || localConfig.apiKey || '',
+  authDomain: (env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined) || localConfig.authDomain || '',
+  projectId: (env.VITE_FIREBASE_PROJECT_ID as string | undefined) || localConfig.projectId || '',
+  storageBucket:
+    (env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined) || localConfig.storageBucket || '',
+  appId: (env.VITE_FIREBASE_APP_ID as string | undefined) || localConfig.appId || '',
+  messagingSenderId:
+    (env.VITE_FIREBASE_MESSAGING_SENDER_ID as string | undefined) ||
+    localConfig.messagingSenderId ||
+    '',
+  firestoreDatabaseId:
+    (env.VITE_FIREBASE_DATABASE_ID as string | undefined) ||
+    localConfig.firestoreDatabaseId ||
+    '(default)',
+};
 
 const app = initializeApp(firebaseConfig);
 
