@@ -61,7 +61,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const currentMonthKey = todayIso.slice(0, 7);
 
   const stats = useMemo(() => {
-    const totalBalance = accounts.reduce((s, a) => s + a.balance, 0);
+    const cashAndBankAccounts = accounts.filter((a) => a.type === 'cash' || a.type === 'bank');
+    const totalBalance = cashAndBankAccounts.reduce((s, a) => s + a.balance, 0);
     let monthSpend = 0;
     let monthIncome = 0;
     for (const tx of transactions) {
@@ -71,6 +72,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
     return {
       totalBalance: Number(totalBalance.toFixed(2)),
+      cashBankCount: cashAndBankAccounts.length,
       monthSpend: Number(monthSpend.toFixed(2)),
       monthIncome: Number(monthIncome.toFixed(2)),
     };
@@ -152,7 +154,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-medium text-[#646B78] dark:text-[#8C93A4]">
-              Total Balance across {accounts.length} {accounts.length === 1 ? 'account' : 'accounts'}
+              Total Balance · Cash & Bank ({stats.cashBankCount}{' '}
+              {stats.cashBankCount === 1 ? 'account' : 'accounts'})
             </p>
             <p className="mt-1 text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight text-[#111318] dark:text-[#F4F5F8]">
               {showBalance ? formatCurrency(stats.totalBalance, profile.currency) : '••••••'}

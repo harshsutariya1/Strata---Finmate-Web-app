@@ -181,7 +181,7 @@ const AppShell: React.FC = () => {
               />
             )
           ) : activeTab === 'analysis' ? (
-            <AnalysisView />
+            <AnalysisView onSelectTransaction={(tx) => setSelectedTransaction(tx)} />
           ) : activeTab === 'accounts' ? (
             selectedAccount ? (
               <AccountDetailView
