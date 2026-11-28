@@ -1,0 +1,6 @@
+{
+  "name": "Strata — Private Expense Tracker",
+  "description": "An installable mobile-first Obsidian Swiss PWA for automated expense tracking, simulated bank sync, CSV import, AI spending trend reports, offline-first cloud sync, and encrypted financial privacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
